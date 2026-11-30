@@ -19,7 +19,7 @@ A stunning, fully responsive portfolio built with React, TypeScript, and Tailwin
 • React Icon Cloud for skill visualization
 
 🚀 Quick Start:
-git clone https://github.com/rajritik21/Portfolio.git
+git clone https://github.com/RitikRanja-n/Portfolio.git
 cd Portfolio
 npm install
 npm start
