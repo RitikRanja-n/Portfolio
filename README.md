@@ -151,7 +151,7 @@ src/
 ├── App.css                 # App styles
 └── index.css               # Global styles
 index.html                  # HTML template
-api/chat.ts                 # Vercel chat endpoint
+api/chat.js                 # Vercel chat endpoint
 public/assets/              # Images and static files
 ```
 

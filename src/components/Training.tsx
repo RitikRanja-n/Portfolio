@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { siOpenjdk } from 'simple-icons';
 import DetailsDisclosure from './DetailsDisclosure';
-import { databricksCredential } from '../constants/databricksCredential';
+import { databricksCredential } from '../constants/databricksCredential.mjs';
 import {
   CircleStackIcon,
   CodeBracketSquareIcon,

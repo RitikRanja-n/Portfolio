@@ -2,7 +2,7 @@ import { Readable } from 'node:stream';
 import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { createChatHandler } from './server/chat.mjs';
-import { SYSTEM_INSTRUCTION } from './src/ui/chatbotPrompt.ts';
+import { SYSTEM_INSTRUCTION } from './src/ui/chatbotPrompt.mjs';
 
 function localChatApi(handleChat: (request: Request) => Promise<Response>): Plugin {
   const register = (server: Pick<ViteDevServer, 'middlewares'>) => {

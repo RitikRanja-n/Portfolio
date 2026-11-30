@@ -1,5 +1,5 @@
 import React from 'react';
-import { profileLinks } from '../constants/profileLinks';
+import { profileLinks } from '../constants/profileLinks.mjs';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();

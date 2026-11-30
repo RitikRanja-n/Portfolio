@@ -1,5 +1,5 @@
-import { databricksCredential } from '../constants/databricksCredential.ts';
-import { profileLinks } from '../constants/profileLinks.ts';
+import { databricksCredential } from '../constants/databricksCredential.mjs';
+import { profileLinks } from '../constants/profileLinks.mjs';
 
 export const SYSTEM_INSTRUCTION = `You are "Ritik AI", the personal AI assistant for Ritik Ranjan's portfolio website.
 

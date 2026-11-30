@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
-import { profileLinks } from '../constants/profileLinks';
+import { profileLinks } from '../constants/profileLinks.mjs';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({

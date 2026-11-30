@@ -67,3 +67,11 @@ test('bounds requests per client for the rate window', async () => {
   assert.equal(blocked.status, 429);
   assert.equal(blocked.headers.get('Retry-After'), '60');
 });
+
+test('the deployed entry point loads directly in Node.js and handles an HTTP request', async () => {
+  const { default: deployedChat } = await import('../api/chat.js');
+  const result = await deployedChat.fetch(new Request(url));
+  assert.equal(result.status, 405);
+  assert.equal(result.headers.get('Allow'), 'POST, OPTIONS');
+  assert.deepEqual(await result.json(), { error: 'Method not allowed' });
+});
