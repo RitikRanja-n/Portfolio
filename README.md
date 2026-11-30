@@ -34,7 +34,7 @@ A modern, responsive portfolio website built with **React**, **TypeScript**, and
 - **EmailJS** - Contact form email service
 - **React Icon Cloud** - Animated skill icons
 - **Simple Icons** - Technology icons
-- **Vite/React Scripts** - Build tools
+- **Vite** - Build tools
 - **GitHub Pages** - Hosting
 
 ---
@@ -42,7 +42,7 @@ A modern, responsive portfolio website built with **React**, **TypeScript**, and
 ## 📋 Prerequisites
 
 Before you begin, ensure you have installed:
-- **Node.js** (v14 or higher)
+- **Node.js** (v22.12 or higher)
 - **npm** (v6 or higher)
 
 ---
@@ -51,7 +51,7 @@ Before you begin, ensure you have installed:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/rajritik21/Portfolio.git
+git clone https://github.com/ritikranja-n/Portfolio.git
 cd Portfolio
 ```
 
@@ -107,9 +107,11 @@ const templateId = 'YOUR_TEMPLATE_ID';
 const publicKey = 'YOUR_PUBLIC_KEY';
 ```
 
-### 4. Run Development Server
+### 4. Run the development server
+
+For the local chatbot, add `GEMINI_API_KEY` to `.env.local` before starting Vite. See [.env.example](.env.example).
 ```bash
-npm start
+npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) to view in your browser.
 
@@ -119,10 +121,11 @@ Open [http://localhost:3000](http://localhost:3000) to view in your browser.
 
 | Command | Description |
 |---------|-------------|
-| `npm start` | Run development server at localhost:3000 |
-| `npm build` | Build optimized production bundle |
-| `npm test` | Run tests in watch mode |
-| `npm run deploy` | Deploy to GitHub Pages |
+| `npm run dev` | Run the site and local chat endpoint at localhost:3000 |
+| `npm run build` | Build optimized production bundle |
+| `npm test` | Run the chat endpoint regression tests |
+| `npm run typecheck` | Check TypeScript |
+| `npm run preview` | Preview the production build locally |
 
 ---
 
@@ -147,9 +150,9 @@ src/
 ├── index.tsx               # React entry point
 ├── App.css                 # App styles
 └── index.css               # Global styles
-public/
-├── index.html              # HTML template
-└── assets/                 # Images and static files
+index.html                  # HTML template
+api/chat.ts                 # Vercel chat endpoint
+public/assets/              # Images and static files
 ```
 
 ---
@@ -183,35 +186,13 @@ Edit individual component files in [src/components/](src/components/) to update:
 
 ## 🚀 Deployment
 
-### Deploy to GitHub Pages
+### Vercel
 
-1. Update `homepage` in [package.json](package.json) with your GitHub Pages URL:
-```json
-"homepage": "https://YOUR_USERNAME.github.io/Portfolio"
-```
+Use Node.js 22.12 or newer and the settings in [vercel.json](vercel.json). Set `GEMINI_API_KEY` in the Vercel project's server environment. If a Gemini key was previously included in a public build, rotate it and use the replacement here. The function serves `/api/chat` and keeps the key server-side. Configure the three EmailJS variables shown in [.env.example](.env.example) to enable the contact form.
 
-2. Install gh-pages (if not already installed):
-```bash
-npm install --save-dev gh-pages
-```
+### GitHub Pages
 
-3. Deploy:
-```bash
-npm run deploy
-```
-
-4. Enable GitHub Pages in repository settings:
-   - Go to Settings → Pages
-   - Select "Deploy from a branch"
-   - Select `gh-pages` branch
-   - Select `/ (root)` folder
-
-### Deploy to Other Platforms
-- **Vercel**: Connect repo → auto-deploys on push
-- **Netlify**: Connect repo → configure build settings
-- **Render**: Similar to Netlify, select main branch
-
----
+The GitHub Actions workflow builds the site at `/Portfolio/` and publishes it from the `gh-pages` branch. Set the repository variable `PORTFOLIO_CHAT_API_URL` to the deployed Vercel chat endpoint if it differs from the workflow's default. The EmailJS values go in GitHub Actions secrets. The Gemini key belongs in the Vercel environment.
 
 ## 📱 Responsive Design
 
@@ -234,7 +215,7 @@ All sections adapt beautifully across devices.
 
 ### Port 3000 Already in Use?
 ```bash
-npm start -- --port 3001
+npm run dev -- --port 3001
 ```
 
 ### Build Issues?
@@ -249,9 +230,10 @@ npm run build
 ## 👤 About Author
 
 **Ritik Ranjan**
-- Computer Science Engineering Student at Haldia Institute of Technology
+- Project Engineer at Wipro in Bengaluru, India, focused on data engineering
+- Computer Science and Engineering graduate from Haldia Institute of Technology (2025)
 - Passionate about Web Development and Full-Stack Applications
-- 🔗 [LinkedIn](https://www.linkedin.com/in/ritik-ranjan-7b7799241/)
+- 🔗 [LinkedIn](https://www.linkedin.com/in/ritik-ranjan-15913522a/)
 - 🐙 [GitHub](https://github.com/rajritik21)
 
 ---

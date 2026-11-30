@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import IconCloudComponent from './IconCloud';
 import { skillCategories } from '../constants/skills';
+
+const IconCloudComponent = lazy(() => import('./IconCloud'));
 
 const Skills: React.FC = () => {
   // Animation variants
@@ -56,7 +57,7 @@ const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-20 bg-primary relative overflow-hidden">
+    <section id="skills" tabIndex={-1} className="py-20 bg-primary relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -119,7 +120,9 @@ const Skills: React.FC = () => {
             className="relative"
           >
             <div className="absolute inset-0 bg-secondary/5 rounded-full blur-3xl -z-10"></div>
-            <IconCloudComponent />
+            <Suspense fallback={<div className="min-h-[300px] md:min-h-[500px]" aria-hidden="true" />}>
+              <IconCloudComponent />
+            </Suspense>
           </motion.div>
         </div>
       </div>

@@ -5,6 +5,16 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
+    title: 'Data Engineering, BI & Generative AI',
+    skills: [
+      'Databricks for Data Engineering',
+      'PySpark',
+      'Microsoft Power BI',
+      'Gemini Enterprise development',
+      'Claude and generative AI'
+    ]
+  },
+  {
     title: 'Programming Languages',
     skills: ['Java', 'JavaScript', 'TypeScript', 'Basic C#', 'SQL', 'Python'] 
   },

@@ -1,38 +1,45 @@
 import React from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Cloud, renderSimpleIcon, fetchSimpleIcons, SimpleIcon } from 'react-icon-cloud';
+import { siApachespark, siClaude, siDatabricks, siGooglegemini } from 'simple-icons';
 import { skillToSlug } from '../constants/skills';
 
-const useIcons = (slugs: string[]) => {
-  const [icons, setIcons] = React.useState<any>(null);
+const dataAndAiIcons: SimpleIcon[] = [
+  { ...siDatabricks, title: 'Databricks for Data Engineering' },
+  { ...siApachespark, title: 'PySpark' },
+  {
+    slug: 'powerbi',
+    title: 'Microsoft Power BI',
+    hex: 'F2C811',
+    path: 'M3 15h4v6H3zM10 10h4v11h-4zM17 4h4v17h-4z',
+  },
+  { ...siGooglegemini, title: 'Gemini Enterprise development' },
+  { ...siClaude, title: 'Claude and generative AI' },
+];
 
-  React.useEffect(() => {
-    fetchSimpleIcons({ slugs }).then(setIcons);
-  }, [slugs]);
-
-  if (icons) {
-    return Object.values(icons.simpleIcons).map((icon) =>
-      renderSimpleIcon({
-        icon: icon as SimpleIcon,
-        size: 42,
-        aProps: {
-          onClick: (e: any) => e.preventDefault(),
-        },
-      })
-    );
-  }
-
-  return null;
-};
-
-// Only use slugs for skills that are explicitly defined in our skills data
-const slugs = Object.values(skillToSlug);
+const skillSlugs = Object.values(skillToSlug);
 
 const IconCloudComponent: React.FC = () => {
-  const icons = useIcons(slugs);
+  const reducedMotion = useReducedMotion();
+  const [existingIcons, setExistingIcons] = React.useState<Record<string, SimpleIcon>>({});
+
+  React.useEffect(() => {
+    fetchSimpleIcons({ slugs: skillSlugs }).then(({ simpleIcons }) => setExistingIcons(simpleIcons));
+  }, []);
+
+  const icons = [...Object.values(existingIcons), ...dataAndAiIcons].map((icon) =>
+    renderSimpleIcon({
+      icon,
+      size: 42,
+      aProps: { onClick: (event) => event.preventDefault() },
+    })
+  );
 
   return (
     <div className="flex items-center justify-center w-full h-full min-h-[300px] md:min-h-[500px]">
-      {icons ? (
+      {reducedMotion ? (
+        <div className="flex max-w-md flex-wrap justify-center gap-5" role="group" aria-label="Skill icons">{icons}</div>
+      ) : (
         <Cloud
           containerProps={{
             style: {
@@ -60,8 +67,6 @@ const IconCloudComponent: React.FC = () => {
         >
           {icons}
         </Cloud>
-      ) : (
-        <div className="text-gray-400">Loading icons...</div>
       )}
     </div>
   );

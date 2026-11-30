@@ -1,180 +1,91 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-scroll';
+import { useEffect, useRef, useState } from 'react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
-import { motion, AnimatePresence } from 'framer-motion';
 
-const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const links = [
+  { name: 'Home', id: 'about' },
+  { name: 'Education', id: 'education' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Internship', id: 'internship' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'Contact', id: 'contact' },
+];
+
+export default function Navbar() {
+  const drawer = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('about');
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+    const update = () => {
+      const visible = links.findLast(({ id }) =>
+        (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 92
+      );
+      setActive(visible?.id ?? 'about');
+      setScrolled(window.scrollY > 50);
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => { if (desktop.matches) drawer.current?.close(); };
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+      update();
+    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
   }, []);
 
-  const navLinks = [
-    { name: 'Home', to: 'about' },
-    { name: 'Education', to: 'education' },
-    { name: 'Experience', to: 'experience' },
-    { name: 'Internship', to: 'internship' },
-    { name: 'Skills', to: 'skills' },
-    { name: 'Projects', to: 'projects' },
-    { name: 'Contact', to: 'contact' },
-  ];
-
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-primary/95 shadow-lg py-4' : 'bg-transparent py-6'}`}>
-      <div className="container mx-auto flex justify-between items-center">
-        <motion.div 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-xl font-bold"
-        >
-          <span className="text-white">Ritik </span>
-          <span className="text-secondary">Ranjan</span>
-        </motion.div>
-        
-        {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-8">
-          {navLinks.map((link) => (
-            <motion.div
-              key={link.name}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: navLinks.indexOf(link) * 0.1 }}
-              className="relative"
-            >
-              <Link
-                to={link.to}
-                spy={true}
-                smooth={true}
-                duration={500}
-                onSetActive={() => setActiveSection(link.to)}
-                className="text-gray-300 hover:text-secondary cursor-pointer transition-colors duration-300 py-2"
-              >
-                {link.name}
-                {activeSection === link.to && (
-                  <motion.div
-                    layoutId="underline"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-secondary"
-                    initial={{ width: 0 }}
-                    animate={{ width: '100%' }}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-                <motion.div
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-secondary origin-left"
-                  initial={{ scaleX: 0 }}
-                  whileHover={{ scaleX: 1 }}
-                  transition={{ duration: 0.3 }}
-                  style={{ opacity: activeSection === link.to ? 0 : 1 }}
-                />
-              </Link>
-            </motion.div>
+    <header className={`fixed inset-x-0 top-0 z-40 bg-primary/95 transition-shadow ${scrolled ? 'shadow-lg' : ''}`}>
+      <nav aria-label="Main navigation" className="container mx-auto flex h-16 items-center justify-between gap-3">
+        <a href="#about" className="shrink-0 text-xl font-bold">
+          Ritik <span className="text-secondary">Ranjan</span>
+        </a>
+        <div className="hidden items-center gap-3 md:flex lg:gap-8">
+          {links.map(({ name, id }) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+              className="whitespace-nowrap border-b-2 border-transparent py-2 text-sm text-gray-300 transition-colors hover:text-secondary aria-[current=location]:border-secondary aria-[current=location]:text-secondary lg:text-base"
+            >{name}</a>
           ))}
         </div>
-        
-        {/* Mobile Menu Button */}
-        <div className="md:hidden">
-          <motion.button 
-            onClick={toggleMenu}
-            className="text-gray-300 hover:text-secondary"
-            whileTap={{ scale: 0.9 }}
-          >
-            {isOpen ? (
-              <XMarkIcon className="h-6 w-6" />
-            ) : (
-              <Bars3Icon className="h-6 w-6" />
-            )}
-          </motion.button>
-        </div>
-      </div>
-      
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed top-0 right-0 h-screen w-64 bg-dark shadow-lg md:hidden z-[60]"
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          >
-            <div className="flex justify-end p-4">
-              <motion.button
-                onClick={toggleMenu}
-                className="text-gray-300 hover:text-secondary"
-                whileTap={{ scale: 0.9 }}
-              >
-                <XMarkIcon className="h-6 w-6" />
-              </motion.button>
-            </div>
-            <div className="flex flex-col space-y-4 p-4">
-              {navLinks.map((link, index) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ 
-                    duration: 0.3, 
-                    delay: index * 0.1,
-                  }}
-                  className="relative"
-                >
-                  <Link
-                    to={link.to}
-                    spy={true}
-                    smooth={true}
-                    duration={500}
-                    onClick={toggleMenu}
-                    onSetActive={() => setActiveSection(link.to)}
-                    className="text-gray-300 hover:text-secondary cursor-pointer transition-colors duration-300 py-2 block"
-                  >
-                    {link.name}
-                    {activeSection === link.to && (
-                      <motion.div
-                        layoutId="mobileUnderline"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-secondary"
-                        initial={{ width: 0 }}
-                        animate={{ width: '30%' }}
-                      />
-                    )}
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={toggleMenu}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[55] md:hidden"
-          />
-        )}
-      </AnimatePresence>
-    </nav>
+        <button ref={opener} type="button" aria-label="Open navigation menu" aria-controls="mobile-navigation"
+          aria-expanded={open} onClick={() => { drawer.current?.showModal(); setOpen(true); }}
+          className="rounded-md p-2 text-gray-200 hover:text-secondary md:hidden"
+        >
+          <Bars3Icon aria-hidden="true" className="h-6 w-6" />
+        </button>
+      </nav>
+      <dialog ref={drawer} id="mobile-navigation" aria-labelledby="mobile-navigation-title"
+        onClose={() => {
+          setOpen(false);
+          if (document.activeElement === document.body) opener.current?.focus({ preventScroll: true });
+        }}
+        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
+        className="mobile-navigation fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-64 max-w-[90vw] overflow-y-auto overscroll-contain bg-dark text-white shadow-lg backdrop:bg-black/60"
+      >
+        <nav aria-labelledby="mobile-navigation-title" className="p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 id="mobile-navigation-title" className="font-semibold">Navigation</h2>
+            <button type="button" aria-label="Close navigation menu" onClick={() => drawer.current?.close()}
+              className="rounded-md p-2 text-gray-200 hover:text-secondary"
+            ><XMarkIcon aria-hidden="true" className="h-6 w-6" /></button>
+          </div>
+          {links.map(({ name, id }) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+              onClick={() => drawer.current?.close()}
+              className="block rounded-md px-3 py-2.5 text-gray-300 transition-colors hover:text-secondary aria-[current=location]:bg-secondary/10 aria-[current=location]:text-secondary"
+            >{name}</a>
+          ))}
+        </nav>
+      </dialog>
+    </header>
   );
-};
-
-export default Navbar; 
+}

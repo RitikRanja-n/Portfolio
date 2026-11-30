@@ -17,7 +17,7 @@ const Projects: React.FC = () => {
       id: 1,
       title: "TaskFlow",
       description: "A collaborative task management platform for teams to streamline projects, organize workflows, and track progress with real-time filtering and pagination capabilities.",
-      imageUrl: process.env.PUBLIC_URL + "/assets/Taskmaster.png",
+      imageUrl: import.meta.env.BASE_URL + "assets/Taskmaster.png",
       technologies: ["React", "TypeScript", "MongoDB"],
       githubLink: "https://github.com/rajritik21/TaskFlow",
       demoLink: "https://task-flow-tau-teal.vercel.app"
@@ -26,7 +26,7 @@ const Projects: React.FC = () => {
       id: 2,
       title: "Weather ",
       description: "Real-time weather application that shows current conditions and forecasts for any location.",
-      imageUrl: process.env.PUBLIC_URL + "/assets/weather1.png",
+      imageUrl: import.meta.env.BASE_URL + "assets/weather1.png",
       technologies: ["React.js", "Axios", "OpenWeatherMap API "],
       githubLink: "https://github.com/RitikRanja-n/Weather-App",
       demoLink: "https://ritikranja-n.github.io/Weather-App/"
@@ -35,7 +35,7 @@ const Projects: React.FC = () => {
       id: 3,
       title: "HandVision-Pro",
       description: "A premium AI-powered web application for real-time hand tracking, multi-finger counting, and neon air-canvas writing.",
-      imageUrl: process.env.PUBLIC_URL + "/assets/handvisionpro.png",
+      imageUrl: import.meta.env.BASE_URL + "assets/handvisionpro.png",
       technologies: ["JavaScript", "MediaPipe Hands", "Air-Canvas"],
       githubLink: "https://github.com/RitikRanja-n/HandVision-Pro",
       demoLink: "https://ritikranja-n.github.io/HandVision-Pro/"
@@ -44,7 +44,7 @@ const Projects: React.FC = () => {
       id: 4,
       title: "Interior-Design-Landing-Page",
       description: "A modern interior design studio landing page developed by converting a Figma UI into a responsive web layout",
-      imageUrl: process.env.PUBLIC_URL + "/assets/Blackstudio.png",
+      imageUrl: import.meta.env.BASE_URL + "assets/Blackstudio.png",
       technologies: ["JavaScript", "HTML", "CSS"],
       githubLink: "https://github.com/RitikRanja-n/Interior-design-landing-page",
       demoLink: "https://ritikranja-n.github.io/Interior-design-landing-page/"
@@ -52,7 +52,7 @@ const Projects: React.FC = () => {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-primary/80">
+    <section id="projects" tabIndex={-1} className="py-20 bg-primary/80">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -111,7 +111,7 @@ const Projects: React.FC = () => {
       <div className="text-white font-bold text-xl">Interior Studio</div>
     </div>
   ) : (
-    <img src={project.imageUrl} alt={project.title} className="h-full w-full object-contain p-2" />
+    <img src={project.imageUrl} alt={project.title} loading="lazy" decoding="async" className="h-full w-full object-contain p-2" />
   )}
 </div>
               <div className="p-6">

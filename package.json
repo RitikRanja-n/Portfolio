@@ -4,65 +4,38 @@
   "private": true,
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "@google/genai": "^2.8.0",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@tsparticles/react": "^4.1.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.18.126",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "cors": "^2.8.6",
-    "dotenv": "^16.6.1",
+    "@tsparticles/react": "4.6.0",
+    "@tsparticles/slim": "4.6.0",
     "lucide-react": "^1.18.0",
-    "next": "^16.2.9",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-icon-cloud": "^4.1.7",
     "react-parallax-tilt": "^1.7.329",
-    "react-scripts": "5.0.1",
-    "simple-icons": "^16.19.0",
-    "tsparticles": "^4.1.0",
-    "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "simple-icons": "^16.19.0"
   },
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
-    "start": "react-scripts start",
-    "start:backend": "node server.js",
-    "dev": "concurrently \"npm start\" \"npm run start:backend\"",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
   },
   "devDependencies": {
     "@heroicons/react": "^2.2.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^6.0.0",
     "autoprefixer": "^10.4.2",
     "framer-motion": "^12.9.1",
-    "gh-pages": "^6.3.0",
-    "postcss": "^8.4.5",
-    "react-scroll": "^1.9.3",
-    "tailwindcss": "^3.0.24"
-  }
+    "postcss": "^8.5.23",
+    "tailwindcss": "^3.0.24",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "type": "module"
 }

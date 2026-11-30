@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
 type EducationItem = {
   degree: string;
@@ -19,7 +19,7 @@ const Education: React.FC = () => {
       duration: '2021 – 2025',
       location: 'Haldia, West Bengal',
       performance: 'CGPA: 8.42 ',
-      logo: process.env.PUBLIC_URL + '/assets/Hithaldia.jpg',
+      logo: import.meta.env.BASE_URL + 'assets/haldia-logo.webp',
       website: 'https://hithaldia.ac.in/'
     },
     {
@@ -28,7 +28,7 @@ const Education: React.FC = () => {
       duration: '2018 – 2020',
       location: 'Biharsharif, Bihar',
       performance: 'Cumulative Percentage: 73.4%',
-      logo: process.env.PUBLIC_URL + '/assets/nalanda.jpeg',
+      logo: import.meta.env.BASE_URL + 'assets/nalanda.jpeg',
       website: 'https://nalandacollege.ac.in/'
     },
     {
@@ -37,7 +37,7 @@ const Education: React.FC = () => {
       duration: '2018',
       location: 'Biharsharif, Bihar',
       performance: 'Cumulative Percentage: 84.8%',
-      logo: process.env.PUBLIC_URL + '/assets/rps.jpg'
+      logo: import.meta.env.BASE_URL + 'assets/rps.jpg'
     }
   ];
 
@@ -52,7 +52,7 @@ const Education: React.FC = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 50, opacity: 0 },
     visible: {
       y: 0,
@@ -66,7 +66,7 @@ const Education: React.FC = () => {
   };
 
   return (
-    <section id="education" className="py-20 bg-dark/80 relative">
+    <section id="education" tabIndex={-1} className="py-20 bg-dark/80 relative">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -128,7 +128,7 @@ const Education: React.FC = () => {
                     </div>
                     <div className="flex flex-wrap items-center text-sm mb-3">
                       <span className="text-gray-300 mr-2">{item.duration}</span>
-                      <span className="mx-2 text-gray-500">•</span>
+                      <span className="mx-2 text-gray-400">•</span>
                       <span className="text-gray-300">{item.location}</span>
                     </div>
                     <div className="mt-2 inline-block bg-secondary/10 px-3 py-1 rounded-md">
@@ -156,14 +156,14 @@ const Education: React.FC = () => {
                             aria-label={`Visit ${item.institution} website`}
                           >
                             <img 
-                              src={item.logo} 
+                              src={item.logo} loading="lazy" decoding="async"
                               alt={item.institution} 
                               className="max-w-full max-h-full object-contain scale-150" 
                             />
                           </a>
                         ) : (
                           <img 
-                            src={item.logo} 
+                            src={item.logo} loading="lazy" decoding="async"
                             alt={item.institution} 
                             className="max-w-full max-h-full object-contain scale-150" 
                           />

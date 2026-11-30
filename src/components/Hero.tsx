@@ -1,40 +1,32 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { lazy, Suspense } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import Tilt from "react-parallax-tilt";
-import Particles from "@tsparticles/react";
+const HeroParticles = lazy(() => import('./HeroParticles'));
 
 
 const Hero: React.FC = () => {
+  const reducedMotion = useReducedMotion();
   return (
-    <section id="about" className="min-h-screen flex items-center pt-20 relative overflow-hidden">
+    <section id="about" tabIndex={-1} className="min-h-screen flex items-center pt-20 relative overflow-hidden">
       {/* Animated Blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <motion.div
-          animate={{ x: [0, 80, 0], y: [0, -50, 0] }}
+          animate={reducedMotion ? undefined : { x: [0, 80, 0], y: [0, -50, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-20 left-20 w-72 h-72 bg-cyan-500/10 blur-3xl rounded-full"
         />
         <motion.div
-          animate={{ x: [0, -80, 0], y: [0, 60, 0] }}
+          animate={reducedMotion ? undefined : { x: [0, -80, 0], y: [0, 60, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
           className="absolute bottom-20 right-20 w-96 h-96 bg-blue-500/10 blur-3xl rounded-full"
         />
       </div>
 
-      <Particles
-        options={{
-          fullScreen: false,
-          particles: {
-            number: { value: 40 },
-            color: { value: "#22d3ee" },
-            opacity: { value: 0.2 },
-            size: { value: 2 },
-            move: { enable: true, speed: 1 },
-            links: { enable: true, color: "#22d3ee", opacity: 0.15 },
-          },
-        }}
-        className="absolute inset-0 z-0"
-      />
+      {!reducedMotion && (
+        <Suspense fallback={null}>
+          <HeroParticles />
+        </Suspense>
+      )}
 
       <div className="container mx-auto px-4 grid md:grid-cols-2 gap-8 items-center relative z-10">
         <motion.div
@@ -47,10 +39,10 @@ const Hero: React.FC = () => {
             About <span className="text-secondary">Me</span>
           </h1>
           <p className="my-4 text-gray-400 max-w-lg">
-            Hello! I'm Ritik Ranjan, a Computer Science Engineering graduate from Haldia Institute of Technology (Batch of 2025). Currently, I’m working as a Full Stack Developer, specializing in backend development with .NET and frontend development using React, TypeScript, and Ant Design. 
+            Hi, I'm Ritik Ranjan, a Project Engineer at Wipro in Bengaluru, India. My primary focus is data engineering in Applied AI & Data — Business Intelligence.
           </p>
           <p className="mb-6 text-gray-400 max-w-lg">
-        I am a Full Stack Developer specializing in React, Node.js, .NET and modern web technologies. I enjoy building scalable applications, solving real-world problems and creating user-friendly digital experiences.
+            I graduated in Computer Science and Engineering from Haldia Institute of Technology in 2025 and have a background in full-stack development with React, TypeScript, Node.js, and .NET.
           </p>
           <div className="flex flex-wrap gap-4">
             <motion.a
@@ -84,6 +76,7 @@ const Hero: React.FC = () => {
           className="order-1 md:order-2 relative"
         >
           <Tilt
+            tiltEnable={!reducedMotion}
             tiltMaxAngleX={10}
             tiltMaxAngleY={10}
             glareEnable={true}
@@ -93,9 +86,7 @@ const Hero: React.FC = () => {
           >
                 <div className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-4 overflow-hidden">
                   <motion.div
-                    animate={{
-                      y: [0, -15, 0],
-                    }}
+                    animate={reducedMotion ? undefined : { y: [0, -15, 0] }}
                     transition={{
                       duration: 4,
                       repeat: Infinity,
@@ -103,7 +94,9 @@ const Hero: React.FC = () => {
                     }}
                   >
                     <img
-                      src={process.env.PUBLIC_URL + "/assets/profile.jpeg"}
+                      src={import.meta.env.BASE_URL + "assets/profile.jpeg"}
+                      width={960}
+                      height={1088}
                       alt="Ritik Ranjan"
                       className="w-full rounded-2xl transition-all duration-500 hover:scale-105 shadow-[0_0_50px_rgba(34,211,238,0.35)]"
                     />
@@ -115,9 +108,9 @@ const Hero: React.FC = () => {
       
       {/* Scroll indicator */}
       <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
-        <span className="text-sm text-gray-500 mb-2">Scroll down</span>
+        <span className="text-sm text-gray-400 mb-2">Scroll down</span>
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={reducedMotion ? undefined : { y: [0, 10, 0] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 text-secondary">

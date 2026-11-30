@@ -16,17 +16,22 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
 
-      - name: Install and Build 🔧
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Test and build
         run: |
-          npm install
+          npm ci
+          npm test
           npm run build
         env:
-          PUBLIC_URL: /Portfolio
-          # This maps your GitHub Secrets to the React Build process
+          VITE_BASE_PATH: /Portfolio/
+          VITE_CHAT_API_URL: ${{ vars.PORTFOLIO_CHAT_API_URL || 'https://portfolio-bay-omega-fbi6fgrvsm.vercel.app/api/chat' }}
           REACT_APP_EMAILJS_SERVICE_ID: ${{ secrets.REACT_APP_EMAILJS_SERVICE_ID }}
           REACT_APP_EMAILJS_TEMPLATE_ID: ${{ secrets.REACT_APP_EMAILJS_TEMPLATE_ID }}
           REACT_APP_EMAILJS_PUBLIC_KEY: ${{ secrets.REACT_APP_EMAILJS_PUBLIC_KEY }}
-          
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

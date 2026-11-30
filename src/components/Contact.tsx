@@ -1,6 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
+import { profileLinks } from '../constants/profileLinks';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -13,7 +14,6 @@ const Contact: React.FC = () => {
     success: boolean;
     message: string;
   } | null>(null);
-  const form = useRef<HTMLFormElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -23,41 +23,41 @@ const Contact: React.FC = () => {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    if (!name || !message) {
+      setSubmitStatus({ success: false, message: 'Please enter your name and a message.' });
+      return;
+    }
+
+    const serviceId = import.meta.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+    if (!serviceId || !templateId || !publicKey || [serviceId, templateId, publicKey].some((value) => value.startsWith('your_'))) {
+      setSubmitStatus({ success: false, message: 'The form is unavailable. Please use the email address on this page.' });
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus(null);
-    
-    // TODO: Replace with your actual EmailJS credentials from emailjs.com dashboard
-    const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID!;
-const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID!;
-const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
-
-    if (form.current) {
-      emailjs.sendForm(serviceId, templateId, form.current, publicKey)
-        .then((result) => {
-          console.log('Email sent successfully:', result.text);
-          setSubmitStatus({
-            success: true,
-            message: 'Thank you for your message! I will get back to you soon.'
-          });
-          setFormData({ name: '', email: '', message: '' });
-        })
-        .catch((error) => {
-          console.error('Error sending email:', error);
-          setSubmitStatus({
-            success: false,
-            message: 'Failed to send your message. Please try again later.'
-          });
-        })
-        .finally(() => {
-          setIsSubmitting(false);
-        });
+    try {
+      await emailjs.send(serviceId, templateId, { name, email, message }, { publicKey });
+      setSubmitStatus({ success: true, message: 'Thank you for your message! I will get back to you soon.' });
+      setFormData((current) => current === formData ? { name: '', email: '', message: '' } : current);
+    } catch {
+      setSubmitStatus({ success: false, message: 'Failed to send your message. Please try again later.' });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="py-20 bg-primary/90 relative">
+    <section id="contact" tabIndex={-1} className="py-20 bg-primary/90 relative">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div
@@ -78,14 +78,14 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <span>rajritik21av@gmail.com</span>
+                <a href="mailto:rajritik21av@gmail.com" className="underline-offset-4 hover:underline">rajritik21av@gmail.com</a>
               </div>
               
               <div className="flex items-center text-gray-400">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-3 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                <span>+91 8709908484</span>
+                <a href="tel:+918709908484" className="underline-offset-4 hover:underline">+91 8709908484</a>
               </div>
               
               <div className="flex items-center text-gray-400">
@@ -93,7 +93,7 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span>Vasant Kunj, New Delhi, India</span>
+                <span>Bengaluru, India</span>
               </div>
             </div>
             
@@ -101,7 +101,7 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
               <motion.a
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.95 }}
-                href="https://github.com/RitikRanja-n"
+                href={profileLinks.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-secondary transition-colors"
@@ -114,7 +114,7 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
               <motion.a
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.95 }}
-                href="https://www.linkedin.com/in/ritik-ranjan-15913522a/"
+                href={profileLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-secondary transition-colors"
@@ -134,13 +134,15 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
             viewport={{ once: true }}
             className="bg-dark/50 p-8 rounded-lg shadow-xl"
           >
-            {submitStatus && (
-              <div className={`p-4 mb-6 rounded-md ${submitStatus.success ? 'bg-green-900/50 text-green-200' : 'bg-red-900/50 text-red-200'}`}>
-                {submitStatus.message}
-              </div>
-            )}
-            
-            <form ref={form} onSubmit={handleSubmit}>
+            <div role="status" aria-atomic="true">
+              {submitStatus && (
+                <p className={`p-4 mb-6 rounded-md ${submitStatus.success ? 'bg-green-900/50 text-green-200' : 'bg-red-900/50 text-red-200'}`}>
+                  {submitStatus.message}
+                </p>
+              )}
+            </div>
+
+            <form onSubmit={handleSubmit}>
               <div className="mb-6">
                 <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">
                   Your name
@@ -153,6 +155,7 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 bg-primary/50 rounded border border-gray-700 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary text-white"
+                  autoComplete="name"
                   placeholder="Name"
                 />
               </div>
@@ -169,6 +172,7 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 bg-primary/50 rounded border border-gray-700 focus:border-secondary focus:outline-none focus:ring-1 focus:ring-secondary text-white"
+                  autoComplete="email"
                   placeholder="Email"
                 />
               </div>
@@ -194,12 +198,12 @@ const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY!;
                 whileTap={{ scale: 0.98 }}
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-secondary text-white py-3 rounded-md font-medium transition duration-300 flex items-center justify-center disabled:opacity-70"
+                className="w-full bg-secondary text-dark py-3 rounded-md font-medium transition duration-300 flex items-center justify-center disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>
                     Sending...
-                    <svg className="animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <svg className="motion-safe:animate-spin ml-2 h-5 w-5 text-dark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
